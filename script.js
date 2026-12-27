@@ -19,3 +19,38 @@ const countdownFunction = setInterval(() => {
         document.getElementById("countdown").innerHTML = "Launched!";
     }
 }, 1000);
+function setupCountdownBackground() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const video = document.createElement("video");
+
+  video.className = "countdown-background-video";
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute("aria-hidden", "true");
+  document.body.prepend(video);
+
+  function syncMotionPreference() {
+    if (reducedMotion.matches) {
+      video.pause();
+      return;
+    }
+
+    if (!video.hasAttribute("src")) {
+      video.src = "./background.mp4";
+    }
+
+    video.play().catch(() => {
+      // If autoplay is blocked, the countdown still works.
+    });
+  }
+
+  syncMotionPreference();
+  reducedMotion.addEventListener("change", syncMotionPreference);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", setupCountdownBackground);
+} else {
+  setupCountdownBackground();
+}
