@@ -1,4 +1,4 @@
-const countdownDate = new Date("2027/01/10 24:00:00").getTime();
+const countdownDate = new Date("2027-01-11T00:00:00-05:00").getTime();
 
 const countdownFunction = setInterval(() => {
     const now = new Date().getTime();
