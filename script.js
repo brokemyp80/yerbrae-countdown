@@ -24,15 +24,24 @@ function setupCountdownBackground() {
   const video = document.createElement("video");
 
   video.className = "countdown-background-video";
+  video.defaultMuted = true;
   video.muted = true;
+  video.autoplay = true;
   video.loop = true;
   video.playsInline = true;
   video.setAttribute("aria-hidden", "true");
   document.body.prepend(video);
 
+  function playOnTap() {
+    if (!reducedMotion.matches) {
+      video.play().catch(() => {});
+    }
+  }
+
   function syncMotionPreference() {
     if (reducedMotion.matches) {
       video.pause();
+      window.removeEventListener("click", playOnTap);
       return;
     }
 
@@ -41,7 +50,9 @@ function setupCountdownBackground() {
     }
 
     video.play().catch(() => {
-      // If autoplay is blocked, the countdown still works.
+      if (!reducedMotion.matches) {
+        window.addEventListener("click", playOnTap, { once: true });
+      }
     });
   }
 
@@ -53,4 +64,6 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", setupCountdownBackground);
 } else {
   setupCountdownBackground();
+}
+
 }
