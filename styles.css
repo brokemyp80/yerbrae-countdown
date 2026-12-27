@@ -66,3 +66,18 @@ body::before {
     display: none;
   }
 }
+body::before {
+  width: min(185px, 40vw);
+  height: 110px;
+}
+
+h1 {
+  color: #ff2424;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.launch-caption {
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
